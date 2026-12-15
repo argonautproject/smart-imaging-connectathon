@@ -1,6 +1,6 @@
 # Health systems and providers
 
-Help a pair of teams check whether a scan reaches the person who needs it. You can bring a workflow or test data even if another organization runs your software.
+Help teams check whether a scan reaches the person who needs it. You can bring a workflow or test data even if another organization runs your software.
 
 ## Plan a test
 

@@ -111,7 +111,7 @@ for (const slug of [
       .parse(md)
       .replace(
         "<!-- paths -->",
-        (home ? "<p>Choose one core path or test both.</p>" : "") + paths,
+        (home ? "<p>Choose one core path or test both. Try your software with as many compatible implementations as you can.</p>" : "") + paths,
       )
       .replace("<!-- roles -->", '<div class="roles">' + cards + "</div>");
 }

@@ -1,10 +1,10 @@
 # Additional checks
 
-After a [core scenario](scenarios.html), choose one question that matters to your pairing. Include your observations in the same run report.
+After a [core scenario](scenarios.html), try any of these checks that apply to your setup. Include your observations in the same run report.
 
 ## Can separate servers share one authorization?
 
-Pair an authorization server with another team's imaging server. Agree on trusted issuers, audiences, token validation and patient references. Advertise the imaging service through `associated_endpoints`. Validate the token by introspection or signature and claims checks. Confirm one grant reaches both search and retrieval and that both enforce the same restrictions.
+Connect an authorization server to another team's imaging server. Agree on trusted issuers, audiences, token validation and patient references. Advertise the imaging service through `associated_endpoints`. Validate the token by introspection or signature and claims checks. Confirm one grant reaches both search and retrieval and that both enforce the same restrictions.
 
 ## Can a report lead to the right scan?
 
