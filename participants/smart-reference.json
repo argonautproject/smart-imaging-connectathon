@@ -1,7 +1,22 @@
 {
   "name": "SMART Imaging reference sandbox",
-  "contacts": [{ "github": "jmandel" }],
+  "contacts": [
+    {
+      "github": "jmandel"
+    }
+  ],
   "components": [
+    {
+      "name": "SMART Imaging reference sandbox",
+      "role": "sandbox",
+      "status": "up",
+      "authModes": ["patient", "system"],
+      "devDocsUrl": "https://imaging.argo.run/llms.txt",
+      "setupUrl": "https://imaging.argo.run/build-an-app",
+      "clientRegistration": "dynamic",
+      "samplePatients": "Choose Josh Example for studies or Robin Example for an empty search. For Backend Services, select a permitted patient when you register.",
+      "instructions": "Create a private sandbox, then register your app or service there. Use the clinical FHIR URL the sandbox gives you. Keep that URL private."
+    },
     {
       "name": "Reference viewer",
       "role": "client",
@@ -9,29 +24,7 @@
       "authModes": ["patient", "system"],
       "devDocsUrl": "https://imaging.argo.run/build-a-server",
       "setupUrl": "https://imaging.argo.run/viewer",
-      "instructions": "Register https://imaging.argo.run/viewer as the redirect URL for patient access. For Backend Services follow the key registration steps in the server guide."
-    },
-    {
-      "name": "Reference imaging server",
-      "role": "imaging-server",
-      "status": "up",
-      "authModes": ["patient", "system"],
-      "devDocsUrl": "https://imaging.argo.run/build-an-app",
-      "setupUrl": "https://imaging.argo.run/",
-      "clientRegistration": "dynamic",
-      "samplePatients": "Choose Josh Example for studies or Robin Example for an empty result.",
-      "instructions": "Create a sandbox and register your client. Start at its clinical FHIR base. Keep the generated address private."
-    },
-    {
-      "name": "Reference authorization server",
-      "role": "authorization-server",
-      "status": "up",
-      "authModes": ["patient", "system"],
-      "devDocsUrl": "https://imaging.argo.run/llms.txt",
-      "setupUrl": "https://imaging.argo.run/build-an-app",
-      "clientRegistration": "dynamic",
-      "samplePatients": "Use Josh Example for patient access or select a permitted patient during backend registration.",
-      "instructions": "Use the sandbox's app registration page for a redirect URL or public key. This server is paired with the reference imaging server."
+      "instructions": "Register https://imaging.argo.run/viewer as the redirect URL for patient access. For Backend Services, follow the guide to register the viewer’s public key."
     }
   ]
 }

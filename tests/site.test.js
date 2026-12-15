@@ -11,6 +11,7 @@ test("reference and early participation", () => {
     "test-data",
     "archive",
     "client",
+    "sandbox",
     "authorization-server",
     "imaging-server",
   ]) {
@@ -22,7 +23,7 @@ test("reference and early participation", () => {
     expect(problems("demo", early)).toEqual([]);
   }
 });
-test("ready servers require self-service information", () => {
+test("ready sandboxes require self-service information", () => {
   for (const field of [
     "devDocsUrl",
     "setupUrl",
@@ -32,7 +33,7 @@ test("ready servers require self-service information", () => {
     "samplePatients",
   ]) {
     const data = structuredClone(seed);
-    delete data.components[1][field];
+    delete data.components.find((c) => c.role === "sandbox")[field];
     expect(problems("example", data).length).toBeGreaterThan(0);
   }
 });
@@ -62,4 +63,37 @@ test("agent guide is self-contained and links to current setup data", () => {
   ])
     expect(text).toContain(term);
   expect(text).not.toMatch(/<!--|Record a run|\]\((?!https?:)/);
+});
+
+test("standalone components can be listed without a complete sandbox", () => {
+  for (const role of ["imaging-server", "authorization-server"]) {
+    const data = structuredClone(seed);
+    data.components = [
+      {
+        name: "Component",
+        role,
+        status: "up",
+        devDocsUrl: "https://example.org/docs",
+        authModes: ["patient"],
+        instructions: "See docs.",
+      },
+    ];
+    expect(problems("test", data)).toEqual([]);
+    data.components[0].role = "sandbox";
+    expect(problems("test", data).length).toBeGreaterThan(0);
+  }
+});
+test("only individual servers request a counterpart and only full sandboxes credit providers", () => {
+  const data = structuredClone(seed);
+  const sandbox = data.components[0];
+  sandbox.imagingBy = "Imaging team";
+  sandbox.authorizationBy = "Authorization team";
+  expect(problems("example", data)).toEqual([]);
+  sandbox.counterpart = "reference";
+  expect(problems("example", data).length).toBeGreaterThan(0);
+  sandbox.role = "imaging-server";
+  expect(problems("example", data).length).toBeGreaterThan(0);
+  delete sandbox.imagingBy;
+  delete sandbox.authorizationBy;
+  expect(problems("example", data)).toEqual([]);
 });

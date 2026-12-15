@@ -4,6 +4,7 @@ import { load } from "cheerio";
 import {
   escape as e,
   github,
+  counterpartOptions,
   roles,
   modes,
   methods,
@@ -49,7 +50,20 @@ const contacts = (p) =>
     )
     .join(", ");
 function listing(c) {
+  const sandbox = c.role === "sandbox";
+  const client = c.role === "client";
+  const byline = [
+    ((!sandbox && !client) || c.status !== "up") && roles[c.role],
+    c.org !== c.name && e(c.org),
+    contacts(c),
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
   const lines = [
+    ["Coordination", counterpartOptions(c.role)[c.counterpart]],
+    ["Imaging provided by", c.imagingBy],
+    ["Authorization provided by", c.authorizationBy],
     ["Access", c.authModes?.map((m) => modes[m]).join(", ")],
     ["Client registration", methods[c.clientRegistration]],
     ["Test patients", c.samplePatients],
@@ -57,18 +71,24 @@ function listing(c) {
     ["FHIR base", c.fhirBaseUrl],
   ];
   return `<section class="listing" id="${c.anchor}"><div class="component"><h3>${e(c.name)}</h3>${c.status ? `<span class="badge ${c.status}">${statuses[c.status]}</span>` : ""}</div>
- <div class="byline">${roles[c.role]} · ${e(c.org)} · ${contacts(c)}</div>
+ <div class="byline">${byline}</div>
  <p>${e(c.instructions || "")}</p>
  ${lines
    .filter(([, v]) => v)
    .map(([k, v]) => `<div><b>${k}</b> &nbsp; ${e(v)}</div>`)
    .join("")}
  <div class="actions">${[
+   [
+     sandbox ? "Set up your app" : client ? "Open client" : "Get started",
+     c.status === "up" ? c.setupUrl : null,
+   ],
    ["Developer docs", c.devDocsUrl],
-   ["Get started", c.setupUrl],
  ]
    .filter(([, v]) => v)
-   .map(([k, v]) => `<a href="${e(v)}">${k} ↗</a>`)
+   .map(
+     ([k, v]) =>
+       `<a ${k !== "Developer docs" ? 'class="btn primary"' : ""} href="${e(v)}">${k} ↗</a>`,
+   )
    .join("")}</div></section>`;
 }
 const pages = {};
@@ -76,6 +96,7 @@ for (const slug of [
   "index",
   "scenarios",
   "advanced",
+  "sandbox",
   "clients",
   "imaging-servers",
   "authorization-servers",
@@ -89,23 +110,43 @@ for (const slug of [
   pages[slug + ".html"] =
     (home ? hero : "") + marked.parse(md).replace("<!-- paths -->", paths);
 }
-const priority = [
-  "imaging-server",
-  "authorization-server",
-  "client",
-  "archive",
-  "provider",
-  "test-data",
-  "other",
-  "observer",
-];
-list.sort(
-  (a, b) =>
-    Number(b.status === "up") - Number(a.status === "up") ||
-    priority.indexOf(a.role) - priority.indexOf(b.role),
+function section(title, entries, empty = "", intro = "") {
+  if (!entries.length && !empty) return;
+  pages["directory.html"] +=
+    `<h2>${title}</h2>${intro}${entries.map(listing).join("") || `<p>${empty}</p>`}`;
+}
+section(
+  "Sandboxes",
+  list.filter((c) => c.role === "sandbox" && c.status === "up"),
+  "No sandboxes are ready yet.",
+);
+section(
+  "Apps and services",
+  list.filter((c) => c.role === "client" && c.status === "up"),
+  "No clients are ready yet.",
+);
+section(
+  "Getting ready or temporarily unavailable",
+  list.filter(
+    (c) => ["sandbox", "client"].includes(c.role) && c.status !== "up",
+  ),
+);
+section(
+  "Individual components",
+  list.filter((c) =>
+    ["imaging-server", "authorization-server", "archive"].includes(c.role),
+  ),
+  "",
+  '<p>These teams supply one part of a sandbox. <a href="sandbox.html">See how to connect the parts</a>.</p>',
+);
+section(
+  "Other participants",
+  list.filter((c) =>
+    ["provider", "test-data", "other", "observer"].includes(c.role),
+  ),
 );
 pages["directory.html"] +=
-  list.map(listing).join("") || "<p>No teams have added listings yet.</p>";
+  '<p><a href="register/">Add or update your listing</a></p>';
 pages["results.html"] =
   '<h1>Share feedback</h1><a href="share.html">Continue to feedback</a>';
 pages["register/index.html"] =

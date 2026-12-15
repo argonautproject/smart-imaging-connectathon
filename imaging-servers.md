@@ -1,15 +1,16 @@
-# Imaging servers and archives
+# Add authorization to my imaging server
 
-Your software helps an app find studies and retrieve the images. If you operate an archive behind a separate web service, name the team providing that service so testers know where to start.
+Keep the images on your server. The reference sandbox gives apps a starting URL, registers clients and issues tokens that your imaging server can check.
 
-## What client teams need
+## Connect your server
 
-Publish the clinical FHIR (Fast Healthcare Interoperability Resources) starting URL or a public page for creating a sandbox. Give the authorization server's registration steps, supported access paths, sample patient instructions, expected studies and available modalities. If access requires an invitation, say who to contact and how long setup takes. Explain any browser or network restrictions.
+1. Open the [reference sandbox](https://imaging.argo.run/) and choose **Add authorization to my imaging server**. Enter the test URL where apps search for studies and the origins that serve your images.
+2. Choose the access paths you support. Map a sample account to a patient ID on your server and identify a study that account can retrieve.
+3. Use the private setup instructions to configure token validation for both search and download. Check the issuer, audience, permissions, patient context and expiry. Keep validation credentials with your server.
+4. Start at the new clinical FHIR base. Check that its SMART configuration points to your imaging server in `associated_endpoints`. [Try a first download](sandbox.html#try-a-first-download) and confirm an unauthorized request returns no images.
 
-## Try a connection
+## Give app developers one place to start
 
-1. Prepare a released study with multiple series and another study that access policy excludes. Check that search returns the right image endpoints.
-2. [Register the reference viewer and run the server check](https://imaging.argo.run/build-a-server). For a browser app, allow its origin to read discovery, search and image responses.
-3. Run the [shared checks](scenarios.html#shared-checks) with each compatible client. Compare what the archive released with what the client received.
+[Publish a complete sandbox](register/?role=sandbox). Use the public setup page from the reference sandbox. Credit your team for imaging and the SMART Imaging reference team for authorization. Keep the operator link private.
 
-[List your server](register/?role=imaging-server) or [list an archive](register/?role=archive).
+If another team supplies authorization, agree on the same patient IDs and token checks with them. You can [list your imaging server separately](register/?role=imaging-server) while you work on the connection. If you supply storage behind an imaging server, [list your archive](register/?role=archive).

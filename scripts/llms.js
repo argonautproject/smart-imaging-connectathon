@@ -8,6 +8,7 @@ export function guide() {
   const sections = [
     "index",
     "directory",
+    "sandbox",
     "clients",
     "imaging-servers",
     "authorization-servers",

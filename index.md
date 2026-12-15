@@ -8,15 +8,11 @@ Participants in the CMS Health Tech Ecosystem's **Ditch the Disk** workgroup are
 
 ## How to take part
 
-A **sandbox** is a test environment with sample patients and images. You can bring just one component.
+A **sandbox** is a test environment where apps can get permission to retrieve images for sample patients.
 
-### Contribute to a sandbox
+[**I’m bringing a sandbox or part of one.**](sandbox.html) Test a complete sandbox with the reference viewer. If you have only an imaging server or an authorization server, the reference sandbox can supply the other half.
 
-[Imaging servers and archives](imaging-servers.html) supply the sample studies and let apps search for and download them. [Authorization servers](authorization-servers.html) register apps and issue access tokens. If another team issues the tokens your imaging server accepts, link to their app registration instructions.
-
-### Connect to a sandbox
-
-[Patient apps, clinical viewers and backend services](clients.html) can start with the [reference sandbox](https://imaging.argo.run/build-an-app). See [where to test](directory.html) for setup instructions from each team. Try as many compatible systems as you can.
+[**I’m bringing an app or service.**](clients.html) Start with the reference sandbox, then try as many [other teams’ sandboxes](directory.html#sandboxes) as you can.
 
 ## Scenarios
 

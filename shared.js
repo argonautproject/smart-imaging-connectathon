@@ -4,9 +4,10 @@ import schema from "./participants/schema.json";
 export const repo = "argonautproject/smart-imaging-connectathon";
 export const github = "https://github.com/" + repo;
 export const roles = {
-  client: "Client",
-  "imaging-server": "Imaging server",
-  "authorization-server": "Authorization server",
+  sandbox: "Complete sandbox (imaging + authorization)",
+  client: "App or backend service",
+  "imaging-server": "Imaging server only",
+  "authorization-server": "Authorization server only",
   provider: "Provider",
   archive: "Archive",
   "test-data": "Test data",
@@ -82,4 +83,14 @@ export function problems(id, data) {
   )
     errors.push("Remove private sandbox links and credentials.");
   return errors;
+}
+
+export function counterpartOptions(role) {
+  const part =
+    role === "imaging-server" ? "authorization server" : "imaging server";
+  return {
+    needed: `Looking for an ${part}`,
+    reference: `Connecting to the reference ${part}`,
+    arranged: `Already working with an ${part} team`,
+  };
 }

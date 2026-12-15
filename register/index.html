@@ -14,32 +14,35 @@
       <option value="">New listing</option>
     </select></label
   >
-  <div class="grid">
-    <label
-      >Organization or display name<input required id="org" maxlength="100"
-    /></label>
-    <label
-      >File ID<input
-        id="slug"
-        required
-        pattern="[a-z0-9][a-z0-9\-]{0,59}"
-        placeholder="example-health"
-    /></label>
-  </div>
-  <h2>Public contacts</h2>
-  <p>
-    Enter a GitHub username or a way to reach you, such as a Slack display name.
-    If you list your GitHub username, future edits you submit can merge
-    automatically after validation.
-  </p>
-  <div id="contacts"></div>
-  <button type="button" id="addContact">+ Add contact</button>
   <h2>What are you bringing?</h2>
   <div id="components"></div>
-  <button type="button" id="addComponent">+ Add another role or product</button>
-  <hr />
-  <button class="primary">Review listing</button>
-  <p id="errors" role="alert"></p>
+  <div id="details" hidden>
+    <button type="button" id="addComponent">+ Add another listing</button>
+    <h2>Who can other teams contact?</h2>
+    <div class="grid">
+      <label
+        >Organization or display name<input required id="org" maxlength="100"
+      /></label>
+      <label
+        >Public file ID<input
+          id="slug"
+          required
+          pattern="[a-z0-9][a-z0-9\-]{0,59}"
+          placeholder="example-health"
+      /></label>
+    </div>
+
+    <p>
+      Enter a GitHub username or a way to reach you, such as a Slack display
+      name. If you list your GitHub username, future edits you submit can merge
+      automatically after validation.
+    </p>
+    <div id="contacts"></div>
+    <button type="button" id="addContact">+ Add contact</button>
+    <hr />
+    <button class="primary">Review listing</button>
+    <p id="errors" role="alert"></p>
+  </div>
 </form>
 <section id="review" hidden tabindex="-1">
   <h2>Submit your listing</h2>

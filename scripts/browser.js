@@ -54,7 +54,18 @@ try {
           base + "llms.txt",
         );
         if (path === "directory.html") {
-          assert(await page.$(".listing .badge.up"));
+          assert(await page.$("#sandboxes + .listing .badge.up"));
+          assert(await page.$("#apps-and-services + .listing"));
+          assert.equal(
+            await page.$$eval(
+              ".listing h3",
+              (items) =>
+                items.filter(
+                  (x) => x.textContent === "SMART Imaging reference sandbox",
+                ).length,
+            ),
+            1,
+          );
           await page.screenshot({
             path: "/tmp/where-" + width + "-" + scheme + ".png",
           });
@@ -65,7 +76,22 @@ try {
           });
       }
     }
-  await page.goto(base + "register/?role=imaging-server");
+  await page.goto(base + "register/");
+  assert.equal(await page.$eval("#details", (el) => el.hidden), true);
+  await page.screenshot({ path: "/tmp/registration-mobile.png" });
+  await page.click('[data-group="server"]');
+  await page.select("[name=role]", "imaging-server");
+  assert(await page.$('[data-guide] a[href="../imaging-servers.html"]'));
+  await page.select("[name=status]", "up");
+  await page.select("[name=counterpart]", "reference");
+  await page.click("[data-upgrade]");
+  assert.equal(await page.$eval("[name=status]", (el) => el.value), "not-yet");
+  await page.type("[name=imagingBy]", "Test Imaging");
+  assert.equal(
+    await page.$eval("[name=authorizationBy]", (el) => el.value),
+    "SMART Imaging reference team",
+  );
+  assert.equal(await page.$eval("[name=role]", (el) => el.value), "sandbox");
   await page.type("#org", "Test Team");
   await page.type("[name=github]", "tester");
   await page.type("[name=name]", "Sample Server");
@@ -80,11 +106,27 @@ try {
   await page.click("form .primary");
   await page.waitForSelector("#review:not([hidden])", { timeout: 2500 });
   const url = new URL(await page.$eval("#submit", (a) => a.href));
+  assert(!JSON.parse(url.searchParams.get("value")).components[0].counterpart);
   assert.equal(url.searchParams.get("filename"), "participants/test-team.json");
   assert.deepEqual(
     problems("test-team", JSON.parse(url.searchParams.get("value"))),
     [],
   );
+  assert.equal(
+    JSON.parse(url.searchParams.get("value")).components[0].role,
+    "sandbox",
+  );
+  assert.equal(
+    JSON.parse(url.searchParams.get("value")).components[0].authorizationBy,
+    "SMART Imaging reference team",
+  );
+  await page.click('[data-group="app"]');
+  assert.equal(await page.$eval("[name=role]", (el) => el.value), "client");
+  await page.click("form .primary");
+  const app = JSON.parse(await page.$eval("#output", (el) => el.textContent))
+    .components[0];
+  assert.equal(app.role, "client");
+  assert(!app.imagingBy && !app.clientRegistration && !app.samplePatients);
   await page.select("#existing", "smart-reference");
   await page.click("form .primary");
   assert.deepEqual(
@@ -95,6 +137,17 @@ try {
     await page.$eval("#submit", (a) => a.href),
     /edit\/main\/participants\/smart-reference.json/,
   );
+  await page.goto(base + "register/?role=authorization-server");
+  await page.type("#org", "Issuer");
+  await page.type("[name=contact]", "Issuer on Slack");
+  await page.type("[name=name]", "Test issuer");
+  await page.select("[name=counterpart]", "reference");
+  await page.click("form .primary");
+  const partial = JSON.parse(
+    await page.$eval("#output", (el) => el.textContent),
+  ).components[0];
+  assert.equal(partial.counterpart, "reference");
+  assert.equal(partial.role, "authorization-server");
   await page.goto(base + "register/?role=observer");
   await page.type("#org", "Lee");
   await page.type("[name=contact]", "Lee on Slack");

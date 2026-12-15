@@ -9,3 +9,7 @@ The Markdown pages, navigation and directory are assembled by `scripts/build.js`
 The Pages workflow deploys main. Where to test lists setup instructions and availability. The former results URL redirects to Share feedback.
 
 The build assembles `llms.txt` from the event pages and `llms.md`. Participant-supplied text stays in the linked JSON directory. Set `SITE_URL` to the public base URL with a trailing slash if hosting changes. Update the links in these documents as well.
+
+## Reference environment links
+
+The component guides use the action names planned for the new reference environment. Both start at https://imaging.argo.run/. Keep the app and viewer setup links in the reference entry, role guides and agent guide synchronized when the new environment ships. Listing a component changes only public event metadata. The reference environment handles provisioning, private operator controls and testing.

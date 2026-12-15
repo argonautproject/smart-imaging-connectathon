@@ -4,7 +4,9 @@
   "additionalProperties": false,
   "required": ["name", "contacts", "components"],
   "properties": {
-    "name": { "$ref": "#/$defs/name" },
+    "name": {
+      "$ref": "#/$defs/name"
+    },
     "contacts": {
       "type": "array",
       "minItems": 1,
@@ -18,7 +20,9 @@
             "type": "string",
             "pattern": "^[a-zA-Z0-9][a-zA-Z0-9-]{0,38}$"
           },
-          "contact": { "$ref": "#/$defs/name" }
+          "contact": {
+            "$ref": "#/$defs/name"
+          }
         }
       }
     },
@@ -26,12 +30,22 @@
       "type": "array",
       "minItems": 1,
       "maxItems": 20,
-      "items": { "$ref": "#/$defs/component" }
+      "items": {
+        "$ref": "#/$defs/component"
+      }
     }
   },
   "$defs": {
-    "name": { "type": "string", "pattern": "\\S", "maxLength": 100 },
-    "text": { "type": "string", "pattern": "\\S", "maxLength": 800 },
+    "name": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 100
+    },
+    "text": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 800
+    },
     "url": {
       "type": "string",
       "format": "uri",
@@ -43,9 +57,12 @@
       "additionalProperties": false,
       "required": ["name", "role"],
       "properties": {
-        "name": { "$ref": "#/$defs/name" },
+        "name": {
+          "$ref": "#/$defs/name"
+        },
         "role": {
           "enum": [
+            "sandbox",
             "client",
             "imaging-server",
             "authorization-server",
@@ -56,67 +73,155 @@
             "other"
           ]
         },
-        "status": { "enum": ["not-yet", "up", "broken"] },
+        "status": {
+          "enum": ["not-yet", "up", "broken"]
+        },
         "authModes": {
           "type": "array",
           "uniqueItems": true,
           "minItems": 1,
-          "items": { "enum": ["patient", "system", "user"] }
+          "items": {
+            "enum": ["patient", "system", "user"]
+          }
         },
-        "devDocsUrl": { "$ref": "#/$defs/url" },
-        "fhirBaseUrl": { "$ref": "#/$defs/url" },
-        "setupUrl": { "$ref": "#/$defs/url" },
+        "devDocsUrl": {
+          "$ref": "#/$defs/url"
+        },
+        "fhirBaseUrl": {
+          "$ref": "#/$defs/url"
+        },
+        "setupUrl": {
+          "$ref": "#/$defs/url"
+        },
         "clientRegistration": {
           "enum": ["open", "dynamic", "static-shared", "request-credentials"]
         },
-        "instructions": { "$ref": "#/$defs/text" },
-        "samplePatients": { "$ref": "#/$defs/text" },
-        "modalities": { "$ref": "#/$defs/name" }
+        "instructions": {
+          "$ref": "#/$defs/text"
+        },
+        "samplePatients": {
+          "$ref": "#/$defs/text"
+        },
+        "modalities": {
+          "$ref": "#/$defs/name"
+        },
+        "imagingBy": {
+          "$ref": "#/$defs/name"
+        },
+        "authorizationBy": {
+          "$ref": "#/$defs/name"
+        },
+        "counterpart": {
+          "enum": ["needed", "reference", "arranged"]
+        }
       },
       "allOf": [
         {
           "if": {
             "properties": {
               "role": {
-                "enum": ["client", "imaging-server", "authorization-server"]
+                "enum": [
+                  "sandbox",
+                  "client",
+                  "imaging-server",
+                  "authorization-server"
+                ]
               }
             }
           },
-          "then": { "required": ["status"] }
-        },
-        {
-          "if": {
-            "required": ["status"],
-            "properties": { "status": { "const": "up" } }
-          },
-          "then": { "required": ["instructions"] }
+          "then": {
+            "required": ["status"]
+          }
         },
         {
           "if": {
             "required": ["status"],
             "properties": {
-              "status": { "const": "up" },
+              "status": {
+                "const": "up"
+              }
+            }
+          },
+          "then": {
+            "required": ["instructions"]
+          }
+        },
+        {
+          "if": {
+            "required": ["status"],
+            "properties": {
+              "status": {
+                "const": "up"
+              },
               "role": {
-                "enum": ["client", "imaging-server", "authorization-server"]
+                "enum": [
+                  "sandbox",
+                  "client",
+                  "imaging-server",
+                  "authorization-server"
+                ]
               }
             }
           },
-          "then": { "required": ["authModes", "devDocsUrl"] }
+          "then": {
+            "required": ["authModes", "devDocsUrl"]
+          }
         },
         {
           "if": {
             "required": ["status"],
             "properties": {
-              "status": { "const": "up" },
-              "role": { "enum": ["imaging-server", "authorization-server"] }
+              "status": {
+                "const": "up"
+              },
+              "role": {
+                "const": "sandbox"
+              }
             }
           },
           "then": {
             "required": ["clientRegistration", "samplePatients"],
             "anyOf": [
-              { "required": ["fhirBaseUrl"] },
-              { "required": ["setupUrl"] }
+              {
+                "required": ["fhirBaseUrl"]
+              },
+              {
+                "required": ["setupUrl"]
+              }
             ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "not": {
+                  "const": "sandbox"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "imagingBy": false,
+              "authorizationBy": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "not": {
+                  "enum": ["imaging-server", "authorization-server"]
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "counterpart": false
+            }
           }
         }
       ]
