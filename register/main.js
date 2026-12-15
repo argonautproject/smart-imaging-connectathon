@@ -86,7 +86,7 @@ function component(c = {}) {
         ready &&
         (k === "instructions" || (tech && k === "devDocsUrl") || server);
     const hint = server
-      ? "List supported access, docs, a public setup page or FHIR base, client registration, sample patient guidance and steps to connect."
+      ? "List supported access, docs, a public setup page or FHIR base, client registration, sample patient guidance and steps to connect. For user access, offer one-click sample sign-in or explain how to obtain test credentials privately."
       : tech
         ? "List supported access, docs and setup steps. Include redirect URLs or public key instructions."
         : active

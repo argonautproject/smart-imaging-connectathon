@@ -37,6 +37,10 @@ try {
       )) {
         const res = await page.goto(base + path);
         assert.equal(res.status(), 200, path);
+        if (path === "results.html") {
+          await page.waitForSelector('nav a[href="share.html"][aria-current]');
+          assert.equal(page.url(), base + "share.html");
+        }
         assert(
           await page.evaluate(
             () =>
@@ -45,6 +49,16 @@ try {
           ),
           path + " overflow " + width,
         );
+        assert.equal(
+          await page.$eval("header a[href$='llms.txt']", (a) => a.href),
+          base + "llms.txt",
+        );
+        if (path === "directory.html") {
+          assert(await page.$(".listing .badge.up"));
+          await page.screenshot({
+            path: "/tmp/where-" + width + "-" + scheme + ".png",
+          });
+        }
         if (path === "index.html")
           await page.screenshot({
             path: `/tmp/connect-${width}-${scheme}.png`,

@@ -1,6 +1,6 @@
 # Additional checks
 
-After a [core scenario](scenarios.html), try any of these checks that apply to your setup. Include your observations in the same run report.
+After a [core scenario](scenarios.html), try any of these checks that apply to your setup.
 
 ## Can separate servers share one authorization?
 

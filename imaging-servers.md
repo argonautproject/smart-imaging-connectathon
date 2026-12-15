@@ -4,7 +4,7 @@ Your software helps an app find studies and retrieve the images. If you operate 
 
 ## What client teams need
 
-Publish the clinical FHIR starting URL or a public page for creating a sandbox. Give the authorization server's registration steps, supported access paths, sample patient instructions, expected studies and available modalities. Explain any browser access or network restrictions.
+Publish the clinical FHIR (Fast Healthcare Interoperability Resources) starting URL or a public page for creating a sandbox. Give the authorization server's registration steps, supported access paths, sample patient instructions, expected studies and available modalities. If access requires an invitation, say who to contact and how long setup takes. Explain any browser or network restrictions.
 
 ## Try a connection
 

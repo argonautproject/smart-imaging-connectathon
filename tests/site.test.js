@@ -1,6 +1,6 @@
 import { test, expect } from "bun:test";
-import { problems, modes } from "../shared.js";
-import { matrix } from "../scripts/results.js";
+import { problems } from "../shared.js";
+import { guide, site } from "../scripts/llms.js";
 import seed from "../participants/smart-reference.json";
 test("reference and early participation", () => {
   expect(problems("smart-reference", seed)).toEqual([]);
@@ -42,23 +42,24 @@ test("block private sandbox links and reserved IDs", () => {
   expect(problems("example", data).length).toBeGreaterThan(0);
   expect(problems("schema", seed).length).toBeGreaterThan(0);
 });
-test("matrix includes untested pairs and reads reports by path", () => {
-  const list = seed.components.map((c) => ({
-    ...c,
-    id: c.name,
-    anchor: "demo",
-  }));
-  const html = matrix(list, []);
-  expect(html.match(/Untested/g)).toHaveLength(2);
-  const body =
-    "### Client\n\nReference viewer\n\n### Imaging server\n\nReference imaging server\n\n### Scenario\n\n" +
-    modes.system +
-    "\n\n### Outcome\n\nPass";
-  const result = matrix(list, [
-    { number: 3, body: body.replaceAll("\n", "\r\n") },
-    { number: 2, body: body.replace("Pass", "Fail") },
-  ]);
-  expect(result).toContain("Pass #3");
-  expect(result).not.toContain("Fail #2");
-  expect(result.match(/Untested/g)).toHaveLength(1);
+test("agent guide is self-contained and links to current setup data", () => {
+  const text = guide();
+  for (const path of [
+    "directory.html",
+    "participants/index.json",
+    "participants/schema.json",
+    "register/",
+    "share.html",
+    "scenarios.html#backend-services",
+  ])
+    expect(text).toContain(site.href + path);
+  for (const term of [
+    "client_credentials",
+    "authorization_code",
+    "ImagingStudy?patient",
+    "IAL2",
+    "sample account",
+  ])
+    expect(text).toContain(term);
+  expect(text).not.toMatch(/<!--|Record a run|\]\((?!https?:)/);
 });

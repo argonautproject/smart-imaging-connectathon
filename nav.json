@@ -1,8 +1,8 @@
 {
   "./": "Overview",
+  "directory.html": "Where to test",
   "scenarios.html": "Scenarios",
-  "directory.html": "Directory",
-  "results.html": "Results",
-  "share.html": "Feedback",
+  "share.html": "Share feedback",
+  "llms.txt": "llms.txt",
   "register/": "Register"
 }

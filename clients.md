@@ -8,8 +8,8 @@ Share a launch or installation link and instructions for adding a server. List r
 
 ## Try a connection
 
-1. [Create a reference sandbox](https://imaging.argo.run/build-an-app). Register your app there. Keep the sandbox URL private.
-2. For patient access, sign in as Josh Example and find a study. Try Robin Example to see an empty result. For a service, register a public key and choose a permitted patient.
+1. See [where to test](directory.html) for setup instructions. Each sandbox registers clients separately. For a first test, [create a reference sandbox](https://imaging.argo.run/build-an-app). Register your app there. Keep the sandbox URL private.
+2. For patient access, select the Josh Example sample account and find a study. Try Robin Example to see an empty result. For a service, register a public key and choose a permitted patient.
 3. Follow the [shared checks](scenarios.html#shared-checks). Repeat with each [compatible server](directory.html) using its own test patients.
 
 [Register your client](register/?role=client).

@@ -11,6 +11,6 @@ Use one `participants/<file-id>.json` file per team or individual. See the [refe
 - For software, list availability. Ready clients and servers need supported access paths, public documentation and setup steps. Servers also need a clinical FHIR base or sandbox setup URL, a registration method and sample patient guidance.
 - Include a GitHub username without @ or a public contact. A validated single-file addition can merge automatically when the author lists their GitHub username. For updates the author must already be listed on main. Other changes wait for maintainer review.
 
-## Reporting a test
+## Feedback
 
-Use [Record run in the matrix](https://argonautproject.github.io/smart-imaging-connectathon/results.html) for prefilled identifiers. For the issue form, enter each identifier as `file-id / Product name`. Keep the headings and choose Pass, Fail or Blocked. Close a report to withdraw it.
+[Share a short note](https://argonautproject.github.io/smart-imaging-connectathon/share.html) if you learned something useful or have a question. There is no required write-up.
