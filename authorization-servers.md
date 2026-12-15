@@ -12,4 +12,4 @@ Publish a starting URL, supported grants, scopes and instructions for registerin
 2. Use the [reference viewer setup](https://imaging.argo.run/build-a-server) to register a test client. For a service, agree on a limited patient set.
 3. Run your [chosen path](scenarios.html) with each compatible client. Verify the granted scopes and confirm the same token works at both search and retrieval.
 
-[Register your authorization server](register/?role=authorization-server).
+[List your authorization server](register/?role=authorization-server).

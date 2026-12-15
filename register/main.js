@@ -173,7 +173,7 @@ form.onsubmit = (ev) => {
     new URLSearchParams({
       filename: path,
       value: json,
-      message: "Register " + data.name,
+      message: "List " + data.name,
     });
   const edit = !!existing.value,
     copy = edit || url.length > 7500;

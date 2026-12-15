@@ -1,11 +1,9 @@
 # Health systems and providers
 
-Help teams check whether a scan reaches the person who needs it. You can bring a workflow or test data even if another organization runs your software.
+Suppose a specialist needs to review a prior CT scan before a referral visit. Can the receiving clinic open the right images?
 
-## Plan a test
+Ask the [server team](directory.html) to point you to a sample patient with two scans from different dates. Pick one date and ask the app team to retrieve that study. Can you tell which scan you're looking at and open all the images you expected?
 
-1. Pick a case such as a patient bringing a scan to a second opinion or a referral service collecting prior images.
-2. [Find the teams](directory.html) that operate the relevant systems. Agree on a synthetic or de-identified study, who may retrieve it and what should be withheld. Share only instructions in the public directory.
-3. Watch the [test](scenarios.html). Check whether the recipient can identify the study, open all released series and recognize missing data. [Share what would change care](share.html).
+If you spot a problem, [tell the developers what you saw](share.html). Use only synthetic or de-identified studies.
 
-[Register as a provider](register/?role=provider) or [offer test data](register/?role=test-data).
+[List your organization](register/?role=provider) or [offer test data](register/?role=test-data).

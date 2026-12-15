@@ -4,10 +4,10 @@
 
 ## Start here
 
-- [Where to test](directory.html) lists setup links, access paths, availability and test patient instructions. If a team has only one component, start with the reference implementation for the other side.
+- [Where to test](directory.html) lists setup links, access paths, availability and test patient instructions. The reference viewer needs an imaging server that accepts tokens from the chosen authorization server.
 - [Connect an app](https://imaging.argo.run/build-an-app) to a fresh reference sandbox. [Connect a server](https://imaging.argo.run/build-a-server) to the reference viewer. The [sandbox’s own guide](https://imaging.argo.run/llms.txt) describes its APIs, example accounts, app checks and server checks. It is separate from this event guide.
 - [User authorization](scenarios.html#user-authorization) uses the authorization code grant. Start with patient access. Clinician launch is optional. [SMART Backend Services](scenarios.html#backend-services) uses client credentials. Either path is enough.
-- [Register for the event](register/) to publish a listing. Registering an OAuth client with a sandbox is a separate step, repeated for each sandbox. A team can start testing with the reference implementation before publishing anything.
+- [List your team](register/) so others can find your software. Registering an OAuth client with a sandbox is a separate step, repeated for each sandbox. A team can start testing with the reference implementation before publishing anything.
 - [Share feedback](share.html) if useful. A short question or observation is enough. There is no required submission or score.
 
 ## Working with the participant list
@@ -23,7 +23,7 @@ Fetch the [current registrations as JSON](participants/index.json) when choosing
 
 Start with a public display name, one contact and a named component. Software teams can register as `not-yet`. For `up`, include supported access modes, a developer guide and connection instructions. Servers also supply the public FHIR base or setup page, client registration method and directions for choosing a test patient. Mention invitation requirements. A public setup page can point testers to a private sign-up process.
 
-Use the registration form to check the listing and open GitHub with the proposed file. For an update, load the existing entry and paste the revised JSON into the GitHub editor. Teams without GitHub can send the public JSON to a maintainer in the event Slack channel.
+Use the listing form to check the listing and open GitHub with the proposed file. For an update, load the existing entry and paste the revised JSON into the GitHub editor. Teams without GitHub can send the public JSON to a maintainer in the event Slack channel.
 
 ## Helping a team debug
 

@@ -1,6 +1,6 @@
 # SMART Imaging Access Virtual Connectathon
 
-[Event site](https://argonautproject.github.io/smart-imaging-connectathon/) · [Registration guide](CONTRIBUTING.md)
+[Event site](https://argonautproject.github.io/smart-imaging-connectathon/) · [Listing guide](CONTRIBUTING.md)
 
 Run `bun install --frozen-lockfile`, `bun run check` and `bun run build`. Serve `_site/` with any static HTTP server. Run `bun run browser` with Chromium installed (set `CHROME` to override the executable). Set `SITE` to a deployed URL ending in a slash to check it instead.
 

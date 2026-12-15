@@ -33,8 +33,8 @@ for (const f of readdirSync("participants").sort()) {
     }),
   );
 }
-const paths = `<div class="grid paths"><a class="card" href="scenarios.html#user-authorization"><small>01 &nbsp; / &nbsp; Authorization code</small><b>User authorization <span>→</span></b>A patient chooses an app to retrieve their images. Teams can also try a clinician launch.</a><a class="card" href="scenarios.html#backend-services"><small>02 &nbsp; / &nbsp; Client credentials</small><b>Backend Services <span>→</span></b>A service retrieves images with prior approval from the source organization. No user signs in.</a></div>`;
-const hero = `<section class="hero"><div><small><i></i> Thursday, January 21, 2027 <span class="sep"> &nbsp; · &nbsp; </span><span>10 am – 2 pm ET</span></small><h1>SMART Imaging Access<br><em>Virtual Connectathon</em></h1><p>Connect your software with other teams’ systems to find and retrieve medical images online.</p><div class="actions"><a class="btn primary" href="directory.html">Where to test <span>→</span></a><a class="btn" href="register/">Register</a></div></div><img src="scan.svg" alt=""></section>`;
+const paths = `<div class="grid paths"><a class="card" href="scenarios.html#user-authorization"><small>01 &nbsp; / &nbsp; Authorization code</small><b>User authorization <span>→</span></b>A patient uses an app to get a copy of their scan. Teams can also try a clinician launch.</a><a class="card" href="scenarios.html#backend-services"><small>02 &nbsp; / &nbsp; Client credentials</small><b>Backend Services <span>→</span></b>A service retrieves images with prior approval from the source organization. No user signs in.</a></div>`;
+const hero = `<section class="hero"><div><small><i></i> Thursday, January 21, 2027 <span class="sep"> &nbsp; · &nbsp; </span><span>10 am – 2 pm ET</span></small><h1>SMART Imaging Access<br><em>Virtual Connectathon</em></h1><p>Test your app against other teams’ imaging servers, or make your server available for others to try.</p><div class="actions"><a class="btn primary" href="directory.html">Where to test <span>→</span></a><a class="btn" href="register/">List your team</a></div></div><img src="scan.svg" alt=""></section>`;
 const contacts = (p) =>
   p.contacts
     .map((c) =>
@@ -51,7 +51,7 @@ const contacts = (p) =>
 function listing(c) {
   const lines = [
     ["Access", c.authModes?.map((m) => modes[m]).join(", ")],
-    ["Registration", methods[c.clientRegistration]],
+    ["Client registration", methods[c.clientRegistration]],
     ["Test patients", c.samplePatients],
     ["Modalities", c.modalities],
     ["FHIR base", c.fhirBaseUrl],
@@ -105,7 +105,7 @@ list.sort(
     priority.indexOf(a.role) - priority.indexOf(b.role),
 );
 pages["directory.html"] +=
-  list.map(listing).join("") || "<p>Registration is open.</p>";
+  list.map(listing).join("") || "<p>No teams have added listings yet.</p>";
 pages["results.html"] =
   '<h1>Share feedback</h1><a href="share.html">Continue to feedback</a>';
 pages["register/index.html"] =

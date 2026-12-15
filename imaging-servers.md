@@ -12,4 +12,4 @@ Publish the clinical FHIR (Fast Healthcare Interoperability Resources) starting 
 2. [Register the reference viewer and run the server check](https://imaging.argo.run/build-a-server). For a browser app, allow its origin to read discovery, search and image responses.
 3. Run the [shared checks](scenarios.html#shared-checks) with each compatible client. Compare what the archive released with what the client received.
 
-[Register your server](register/?role=imaging-server) or [list an archive](register/?role=archive).
+[List your server](register/?role=imaging-server) or [list an archive](register/?role=archive).

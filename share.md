@@ -1,11 +1,9 @@
 # Share feedback
 
-A few sentences about something you tried can save another team an afternoon. What went smoothly? Where did you have to ask someone for help?
+What worked? Where did you get stuck? If you found a fix, a sentence or two about it helps other teams try it.
 
-A short note might look like this.
+> For example, our viewer listed the studies but couldn't open the images. We were dropping part of the server's address when we built the download URL. Keeping the full address fixed it.
 
-> We could list the studies, but the viewer couldn't open the images. We were dropping part of the address when we built the download URL. An example with a longer address would help.
+Mention it at the wrap-up, post in [#diagnostic-imaging on Slack](https://app.slack.com/client/E09AR4N78GN/C0BMXSHU8RY) or [write a note on GitHub](https://github.com/argonautproject/smart-imaging-connectathon/issues/new). You can also [read other teams' notes](https://github.com/argonautproject/smart-imaging-connectathon/issues).
 
-You can bring it up in the wrap-up, post in [#diagnostic-imaging on Slack](https://app.slack.com/client/E09AR4N78GN/C0BMXSHU8RY) or [write a note on GitHub](https://github.com/argonautproject/smart-imaging-connectathon/issues/new). [See what others have shared](https://github.com/argonautproject/smart-imaging-connectathon/issues).
-
-Leave out patient details, private links, credentials and raw logs. If you'd like help drafting a note, try this [optional writing prompt](prompts/debrief.md).
+Leave out patient details, private links, credentials and raw logs.

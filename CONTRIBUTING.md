@@ -1,6 +1,6 @@
-# Register for the event
+# List your team
 
-[Open the registration form](https://argonautproject.github.io/smart-imaging-connectathon/register/). Choose a new entry or load an existing one. Add a public contact and a name for each product or activity. Choose **Getting ready** if you are still building. Review your JSON, continue to GitHub and open the pull request. For updates, copy the JSON and replace the file contents in the editor.
+[Open the listing form](https://argonautproject.github.io/smart-imaging-connectathon/register/). Choose a new entry or load an existing one. Add a public contact and a name for each product or activity. Choose **Getting ready** if you are still building. Review your JSON, continue to GitHub and open the pull request. For updates, copy the JSON and replace the file contents in the editor.
 
 Without GitHub, post the public JSON in [#diagnostic-imaging on CMS Slack](https://app.slack.com/client/E09AR4N78GN/C0BMXSHU8RY) for a maintainer. Never submit patient records, private sandbox addresses, access tokens, private keys or passwords.
 

@@ -1,8 +1,10 @@
 ## What we'll test
 
-Can an app use the same authorization to get a patient's clinical records and download their medical images? At this connectathon, teams that built their software independently will try it together and work through problems while everyone is online.
+Can your app find a study on another team's server and download the images with the same access token?
 
-Bring whatever you have working. If two teams read the draft guide differently, finding out where they diverged gives us something specific to fix. Participants in the CMS Health Tech Ecosystem's **Ditch the Disk** workgroup are welcome.
+Bring whatever you have working. If your app lists the studies but can't open the images, you and the server team can trace the request together. If you read the [draft guide](https://github.com/argonautproject/smart-imaging/blob/c6a7ee46340eba205cb3b6ee16d421880b8dfc75/input/pagecontent/specification.md) differently, tell us where a clearer example would help.
+
+Participants in the CMS Health Tech Ecosystem's **Ditch the Disk** workgroup are welcome.
 
 ## How to take part
 
@@ -10,7 +12,7 @@ A **sandbox** is a test environment with sample patients and images. You can bri
 
 ### Contribute to a sandbox
 
-[Imaging servers and archives](imaging-servers.html) supply the sample studies and let apps search for and download them. [Authorization servers](authorization-servers.html) register apps and issue access tokens. If different teams provide these pieces, document how they work together so a developer knows where to start.
+[Imaging servers and archives](imaging-servers.html) supply the sample studies and let apps search for and download them. [Authorization servers](authorization-servers.html) register apps and issue access tokens. If another team issues the tokens your imaging server accepts, link to their app registration instructions.
 
 ### Connect to a sandbox
 
@@ -24,8 +26,7 @@ Choose either path or both.
 
 ## Before the event
 
-- **December 18** · [Tell us](share.html) if a scenario is unclear or missing. You can [register](register/) while you're still building.
-- **January 14** · Aim to publish your setup instructions and try a first connection by this date. That leaves more time on the day for questions that need both teams. You're welcome even if you're still getting set up.
+[List your team](register/) while you're still building. Aim to publish setup instructions and try a first connection by **January 14**. If you're still setting up on January 21, join a breakout and ask for help.
 
 ## Thursday, January 21
 
@@ -36,8 +37,6 @@ All times are Eastern. We'll post the Zoom details here when available.
 | 10 am – noon | Meet in the main room. Each sandbox team hosts a breakout, and app teams rotate between rooms. |
 | Noon – 1 pm | Take a break or keep testing independently. |
 | 1 – 2 pm | Come back together to share what worked, where we got stuck and what the guide could explain better. |
-
-We may share highlights at the February 2 CMS event.
 
 ## Ground rules
 

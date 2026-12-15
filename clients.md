@@ -12,4 +12,4 @@ Share a launch or installation link and instructions for adding a server. List r
 2. For patient access, select the Josh Example sample account and find a study. Try Robin Example to see an empty result. For a service, register a public key and choose a permitted patient.
 3. Follow the [shared checks](scenarios.html#shared-checks). Repeat with each [compatible server](directory.html) using its own test patients.
 
-[Register your client](register/?role=client).
+[List your app or service](register/?role=client).
