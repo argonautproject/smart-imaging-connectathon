@@ -1,0 +1,15 @@
+# Imaging servers and archives
+
+Your software helps an app find studies and retrieve the images. If you operate an archive behind a separate web service, name the team providing that service so testers know where to start.
+
+## What a partner needs
+
+Publish the clinical FHIR starting URL or a public page for creating a sandbox. Give the authorization server's registration steps, supported access paths, sample patient instructions, expected studies and available modalities. Explain any browser access or network restrictions.
+
+## Try a connection
+
+1. Prepare a released study with multiple series and another study that access policy excludes. Check that search returns the right image endpoints.
+2. [Register the reference viewer and run the server check](https://imaging.argo.run/build-a-server). For a browser app, allow its origin to read discovery, search and image responses.
+3. Run the [shared checks](scenarios.html#shared-checks) with a partner. Compare what the archive released with what the client received.
+
+[Register your server](register/?role=imaging-server) or [list an archive](register/?role=archive).

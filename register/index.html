@@ -1,0 +1,58 @@
+<h1>Register</h1>
+<p>
+  Anyone can join. Add yourself, your team or several products in one file. You
+  can come back when your setup is ready.
+</p>
+<p class="notice">
+  Everything here will be public. Use a public contact and setup page. Keep
+  private sandbox URLs, patient records and credentials out of this form.
+</p>
+<form id="form">
+  <label
+    >Registration<select id="existing">
+      <option value="">New registration</option>
+    </select></label
+  >
+  <div class="grid">
+    <label
+      >Organization or display name<input required id="org" maxlength="100"
+    /></label>
+    <label
+      >File ID<input
+        id="slug"
+        required
+        pattern="[a-z0-9][a-z0-9\-]{0,59}"
+        placeholder="example-health"
+    /></label>
+  </div>
+  <h2>Public contacts</h2>
+  <p>
+    Enter a GitHub username or a way to reach you, such as a Slack display name.
+    Listed GitHub users can update this file automatically.
+  </p>
+  <div id="contacts"></div>
+  <button type="button" id="addContact">+ Add contact</button>
+  <h2>What are you bringing?</h2>
+  <div id="components"></div>
+  <button type="button" id="addComponent">+ Add another role or product</button>
+  <hr />
+  <button class="primary">Review registration</button>
+  <p id="errors" role="alert"></p>
+</form>
+<section id="review" hidden tabindex="-1">
+  <h2>Submit your registration</h2>
+  <p id="next"></p>
+  <a class="btn primary" target="_blank" rel="noopener" id="submit"
+    >Continue to GitHub ↗</a
+  >
+  <button id="copy">Copy JSON</button>
+  <p>
+    No GitHub account? Copy the JSON and post it to
+    <a href="https://app.slack.com/client/E09AR4N78GN/C0BMXSHU8RY"
+      >#diagnostic-imaging</a
+    >
+    for a maintainer to submit.
+  </p>
+  <pre id="output"></pre>
+</section>
+<script defer src="app.js"></script>

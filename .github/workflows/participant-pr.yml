@@ -1,0 +1,52 @@
+name: Register participant
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+concurrency: participant-registration
+jobs:
+  register:
+    if: "!github.event.pull_request.draft"
+    runs-on: ubuntu-latest
+    steps:
+      # Only run trusted default-branch code. Read a single JSON blob as data.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - uses: actions/github-script@v7
+        id: verify
+        with:
+          script: |
+            const fs = require('node:fs')
+            const pr = context.payload.pull_request
+            const {data: files} = await github.rest.pulls.listFiles({...context.repo,pull_number:pr.number})
+            if (files.length !== 1 || pr.changed_files !== 1) return
+            const f = files[0]
+            if (!/^participants\/[a-z0-9][a-z0-9-]*\.json$/.test(f.filename) ||
+                /\/(schema|index)\.json$/.test(f.filename) || !['added','modified'].includes(f.status)) return
+            const {data: tree} = await github.rest.git.getTree({...context.repo,tree_sha:pr.head.sha,recursive:'true'})
+            if (!tree.tree.some(t=>t.path===f.filename && t.sha===f.sha && t.mode==='100644')) return
+            const {data: blob} = await github.rest.git.getBlob({...context.repo,file_sha:f.sha})
+            if(blob.size>100000)return
+            const bytes=Buffer.from(blob.content,'base64')
+            const before=fs.existsSync(f.filename) ? JSON.parse(fs.readFileSync(f.filename,'utf8')) : JSON.parse(bytes.toString())
+            if(!before.contacts?.some(c=>c.github?.toLowerCase()===pr.user.login.toLowerCase())) return
+            fs.writeFileSync(f.filename,bytes)
+            core.setOutput('approved','true')
+      - if: steps.verify.outputs.approved == 'true'
+        run: bun run check
+      - if: steps.verify.outputs.approved == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pr=context.payload.pull_request
+            const {data:base}=await github.rest.git.getRef({...context.repo,ref:'heads/main'})
+            if (base.object.sha !== require('child_process').execSync('git rev-parse HEAD').toString().trim()) return
+            const {data}=await github.rest.pulls.merge({...context.repo,pull_number:pr.number,sha:pr.head.sha,merge_method:'squash'})
+            if(data.merged)await github.rest.actions.createWorkflowDispatch({...context.repo,workflow_id:'pages.yml',ref:'main'})

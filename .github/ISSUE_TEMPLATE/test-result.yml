@@ -1,0 +1,49 @@
+name: Test result
+description: Record one scenario with a client and imaging server
+title: "[Run] "
+body:
+  - type: markdown
+    attributes:
+      value: "For prefilled names use the [testing matrix](https://argonautproject.github.io/smart-imaging-connectathon/results.html). Only include public details."
+  - type: input
+    id: client
+    attributes:
+      label: Client
+      placeholder: "smart-reference / Reference viewer"
+    validations:
+      required: true
+  - type: input
+    id: imaging
+    attributes:
+      label: Imaging server
+      placeholder: "smart-reference / Reference imaging server"
+    validations:
+      required: true
+  - type: dropdown
+    id: scenario
+    attributes:
+      label: Scenario
+      options:
+        - User authorization · Patient
+        - Backend Services
+        - User authorization · Clinician (optional)
+    validations:
+      required: true
+  - type: input
+    id: issuer
+    attributes:
+      label: Authorization server
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Outcome
+      options: [Pass, Fail, Blocked]
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Which checks did you run? Omit private links, credentials and patient information.
