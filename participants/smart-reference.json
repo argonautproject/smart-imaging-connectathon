@@ -12,19 +12,20 @@
       "status": "up",
       "authModes": ["patient", "system"],
       "devDocsUrl": "https://imaging.argo.run/llms.txt",
-      "setupUrl": "https://imaging.argo.run/build-an-app",
+      "setupUrl": "https://imaging.argo.run/s/demo",
+      "fhirBaseUrl": "https://imaging.argo.run/s/demo/fhir",
       "clientRegistration": "dynamic",
-      "samplePatients": "Choose Josh Example for studies or Robin Example for an empty search. For Backend Services, select a permitted patient when you register.",
-      "instructions": "Create a private sandbox, then register your app or service there. Use the clinical FHIR URL the sandbox gives you. Keep that URL private."
+      "samplePatients": "Choose sam-example for chest CT, brain MRI and two chest radiographs. Patient apps with report access can compare the May and June findings. Backend Services can retrieve all four studies.",
+      "instructions": "Choose Set up your app to register your own client. For a quick demo, choose Test with reference client, then Connect and select sam-example."
     },
     {
-      "name": "Reference viewer",
+      "name": "Reference client",
       "role": "client",
       "status": "up",
       "authModes": ["patient", "system"],
-      "devDocsUrl": "https://imaging.argo.run/build-a-server",
-      "setupUrl": "https://imaging.argo.run/viewer",
-      "instructions": "Register https://imaging.argo.run/viewer as the redirect URL for patient access. For Backend Services, follow the guide to register the viewer’s public key."
+      "devDocsUrl": "https://imaging.argo.run/llms.txt",
+      "setupUrl": "https://imaging.argo.run/client?choose=1",
+      "instructions": "Choose the reference sandbox, reopen a saved connection or enter your clinical FHIR base. For your own server, enter the assigned client ID or use dynamic registration if supported."
     }
   ]
 }

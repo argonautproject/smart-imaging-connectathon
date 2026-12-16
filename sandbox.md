@@ -1,30 +1,34 @@
 # Set up a sandbox
 
-An app developer needs one place to start. From there they should be able to register an app, get an access token and download a sample study. If you operate one server, the [reference sandbox](https://imaging.argo.run/) can supply the other.
+Give app developers one public page where they can learn how to register a client, get an access token and download a sample study. If your team supplies only one part, connect it to the reference services in a separate test environment. Your changes won’t affect the [shared app sandbox](https://imaging.argo.run/s/demo).
+
+If you supply several services, [select them together](https://imaging.argo.run/setup). The instructions adapt to your choices. **Saved setups** reopens your private settings in this browser. Share only the public setup link.
 
 ## What do you have?
 
-- **Both imaging and authorization.** [Try a first download](sandbox.html#try-a-first-download) with the reference viewer.
-- **An imaging server.** [Add authorization to my imaging server](imaging-servers.html). Your team supplies the studies and images.
-- **An authorization server.** [Add images to my authorization server](authorization-servers.html). Use your own test accounts with reference studies.
+- **A complete sandbox.** [Try a first download](sandbox.html#try-a-first-download) with the reference client.
+- **An imaging server.** [Add authorization](imaging-servers.html) and serve your own studies.
+- **An authorization server.** [Add images](authorization-servers.html) for your test patients.
+- **An electronic health record (EHR).** [Connect your clinical FHIR server](sandbox.html#clinical-ehr) and supply one sample patient with studies.
+- **A DICOMweb archive.** [Offer one sample study](sandbox.html#dicomweb-archive) through the reference gateway.
 
-If you’d like to connect with another team instead, [list yours](register/) or ask in [#diagnostic-imaging on Slack](https://app.slack.com/client/E09AR4N78GN/C0BMXSHU8RY). Say which part you have and whether you want to test patient access, Backend Services or both.
+## Clinical EHR
+
+[Set up your EHR](https://imaging.argo.run/setup?mode=external-ehr). Enter your clinical FHIR base and open **Preview SMART configuration**. Create the sandbox, download the final JSON and serve it at `{clinicalBase}/.well-known/smart-configuration`. Choose **Check published discovery** and use the supplied sample patient or map an existing patient ID. Additional test cases are optional. The EHR can run separately from either service. Check that the grant, search and returned study all identify the same clinical patient.
+
+## DICOMweb archive
+
+[Connect your archive](https://imaging.argo.run/setup?mode=archive). Enter the archive URL, choose how the gateway authenticates and select the sample CT or enter one approved Study Instance UID. The host must approve the archive origin before testing. Keep credentials in private setup.
+
+The reference gateway reads the study metadata and serves its images using the connection you configured. The app connects to the gateway, which checks the app’s token and limits access to the mapped study. Confirm that requests for another study stop at the gateway. Credit your team for the archive and the reference team for the imaging server.
 
 ## Try a first download
 
-1. **Pick a sample study.** Write down how to select its sample patient, the study date and which images you expect. Choose an account that has access to the whole study.
-2. **Start where another developer will start.** Open your public instructions in a fresh browser profile. Follow them to get the clinical FHIR base URL. FHIR is the standard apps use to search for records.
-3. **[Try my sandbox with the viewer](https://imaging.argo.run/build-a-server).** For patient access, register the redirect URL shown by the viewer. For Backend Services, register the viewer’s public key and grant access to the sample patient.
-4. **Open the study.** Check that the viewer finds the study and opens an image. Try the [shared checks](scenarios.html#shared-checks) for a full download and a request that should be refused.
-
-## If you get stuck
-
-- **The app can't find the imaging server.** Check the clinical server's SMART configuration. It should advertise imaging on that server or point to the separate imaging server.
-- **The app gets a token but finds no studies.** Compare the patient ID and permissions in the grant with the patient and study you selected. For Backend Services, check which patient the service searched for.
-- **The app finds the study but can't retrieve it.** Compare the full image address returned by the search with the request the app sent. Confirm the image server accepts the same token. Keep tokens and private URLs out of public messages.
+1. Choose a sample account and a study it can retrieve. Note which images you expect.
+2. Open your public instructions in a fresh browser profile. Use them to find the clinical FHIR base, the starting address for apps.
+3. [Open the reference client](https://imaging.argo.run/client). For a public app, register the redirect URL. For a confidential app, register both that URL and the public key. Backend Services needs only the key. Enter the assigned client ID and connect.
+4. Open the expected image. Try the [shared checks](scenarios.html#shared-checks) for a full study and a request that should be refused.
 
 ## Publish one listing
 
-[Add or update your listing](register/?role=sandbox). If you previously listed just one server, edit that entry and select **Complete sandbox**. Credit both teams, add one set of connection instructions and select **Ready to test** when other developers can try it. If the two teams listed their parts separately, agree on who will maintain the shared listing.
-
-Link to public setup instructions. If each tester gets a private sandbox, link to the page where they create one. For invitation-only access, say who can provide an invitation.
+[Add or update your listing](register/?role=sandbox). If you listed an individual component earlier, switch it to **Complete sandbox**. Credit each team, link to public setup instructions and select **Ready to test** once another developer can use them. Explain how to request an invitation if needed. Keep operator links, keys and private logs out of the listing.

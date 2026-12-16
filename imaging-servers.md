@@ -4,9 +4,9 @@ Keep the images on your server. The reference sandbox gives apps a starting URL,
 
 ## Connect your server
 
-1. Open the [reference sandbox](https://imaging.argo.run/) and choose **Add authorization to my imaging server**. Enter the test URL where apps search for studies and the origins that serve your images.
-2. Choose the access paths you support. Map a sample account to a patient ID on your server and identify a study that account can retrieve.
-3. Use the private setup instructions to configure token validation for both search and download. Check the issuer, audience, permissions, patient context and expiry. Keep validation credentials with your server.
+1. [Add authorization to your imaging server](https://imaging.argo.run/setup?mode=external-imaging). Enter your imaging FHIR base and the public keys your service will use to request an introspection bearer.
+2. Map the clinical patient’s absolute URL to a local test record and identify a study that account can retrieve.
+3. Follow the [token and policy checks](advanced.html#token-validation-and-local-policy) for both search and download. Check the issuer, audience, permissions, patient context and expiry. Keep validation credentials with your server.
 4. Start at the new clinical FHIR base. Check that its SMART configuration points to your imaging server in `associated_endpoints`. [Try a first download](sandbox.html#try-a-first-download) and confirm an unauthorized request returns no images.
 
 ## Give app developers one place to start

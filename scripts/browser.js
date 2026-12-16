@@ -79,8 +79,15 @@ try {
   await page.goto(base + "register/");
   assert.equal(await page.$eval("#details", (el) => el.hidden), true);
   await page.screenshot({ path: "/tmp/registration-mobile.png" });
+  const linked = async () =>
+    new URL(await page.$eval("[data-reference] a", (el) => el.href));
   await page.click('[data-group="server"]');
+  assert.equal((await linked()).searchParams.get("choose"), "1");
   await page.select("[name=role]", "imaging-server");
+  assert.equal(
+    (await linked()).searchParams.get("services"),
+    "external-imaging",
+  );
   assert(await page.$('[data-guide] a[href="../imaging-servers.html"]'));
   await page.select("[name=status]", "up");
   await page.select("[name=counterpart]", "reference");
@@ -103,6 +110,12 @@ try {
   await page.type("[name=instructions]", "Create an account");
   await page.select("[name=clientRegistration]", "open");
   await page.click("[value=system]");
+  await page.type("[name=fhirBaseUrl]", "https://ehr.example.org/fhir");
+  assert.equal(
+    (await linked()).searchParams.get("iss"),
+    "https://ehr.example.org/fhir",
+  );
+  assert.equal((await linked()).searchParams.get("mode"), "backend");
   await page.click("form .primary");
   await page.waitForSelector("#review:not([hidden])", { timeout: 2500 });
   const url = new URL(await page.$eval("#submit", (a) => a.href));
@@ -121,6 +134,8 @@ try {
     "SMART Imaging reference team",
   );
   await page.click('[data-group="app"]');
+  assert.equal((await linked()).pathname, "/s/demo");
+  assert.equal((await linked()).searchParams.get("name"), "Sample Server");
   assert.equal(await page.$eval("[name=role]", (el) => el.value), "client");
   await page.click("form .primary");
   const app = JSON.parse(await page.$eval("#output", (el) => el.textContent))
@@ -148,6 +163,18 @@ try {
   ).components[0];
   assert.equal(partial.counterpart, "reference");
   assert.equal(partial.role, "authorization-server");
+  for (const role of ["ehr", "archive"]) {
+    await page.goto(base + "register/?role=" + role);
+    assert.equal(await page.$eval("[name=role]", (el) => el.value), role);
+    await page.select("[name=counterpart]", "reference");
+    await page.click("[data-upgrade]");
+    assert.equal(await page.$eval("[name=role]", (el) => el.value), "sandbox");
+    for (const k of ["authorizationBy", "imagingBy"])
+      assert.equal(
+        await page.$eval("[name=" + k + "]", (el) => el.value),
+        "SMART Imaging reference team",
+      );
+  }
   await page.goto(base + "register/?role=observer");
   await page.type("#org", "Lee");
   await page.type("[name=contact]", "Lee on Slack");

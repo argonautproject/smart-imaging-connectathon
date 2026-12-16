@@ -1,7 +1,6 @@
 import { readFileSync } from "node:fs";
 export const site = new URL(
-  process.env.SITE_URL ||
-    "https://argonautproject.github.io/smart-imaging-connectathon/",
+  process.env.SITE_URL || "https://imaging-connectathon.argo.run/",
 );
 export function guide() {
   const read = (slug) => readFileSync(slug + ".md", "utf8").trim();

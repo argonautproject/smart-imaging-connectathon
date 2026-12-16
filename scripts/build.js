@@ -5,6 +5,7 @@ import {
   escape as e,
   github,
   counterpartOptions,
+  referenceLink,
   roles,
   modes,
   methods,
@@ -62,6 +63,8 @@ function listing(c) {
 
   const lines = [
     ["Coordination", counterpartOptions(c.role)[c.counterpart]],
+    ["Clinical EHR provided by", c.ehrBy],
+    ["Archive provided by", c.archiveBy],
     ["Imaging provided by", c.imagingBy],
     ["Authorization provided by", c.authorizationBy],
     ["Access", c.authModes?.map((m) => modes[m]).join(", ")],
@@ -80,14 +83,20 @@ function listing(c) {
  <div class="actions">${[
    [
      sandbox ? "Set up your app" : client ? "Open client" : "Get started",
-     c.status === "up" ? c.setupUrl : null,
+     (sandbox || client) && c.status === "up" ? c.setupUrl : null,
+   ],
+   [
+     "Test with reference client",
+     sandbox && c.status === "up" && c.fhirBaseUrl
+       ? referenceLink(c.role, c.name, c.fhirBaseUrl, c.authModes ?? [])
+       : null,
    ],
    ["Developer docs", c.devDocsUrl],
  ]
    .filter(([, v]) => v)
    .map(
      ([k, v]) =>
-       `<a ${k !== "Developer docs" ? 'class="btn primary"' : ""} href="${e(v)}">${k} ↗</a>`,
+       `<a ${k !== "Developer docs" && k !== "Test with reference client" ? 'class="btn primary"' : ""} href="${e(v)}">${k} ↗</a>`,
    )
    .join("")}</div></section>`;
 }
@@ -134,7 +143,9 @@ section(
 section(
   "Individual components",
   list.filter((c) =>
-    ["imaging-server", "authorization-server", "archive"].includes(c.role),
+    ["imaging-server", "authorization-server", "ehr", "archive"].includes(
+      c.role,
+    ),
   ),
   "",
   '<p>These teams supply one part of a sandbox. <a href="sandbox.html">See how to connect the parts</a>.</p>',

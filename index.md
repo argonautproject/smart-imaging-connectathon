@@ -2,7 +2,7 @@
 
 Can your app find a study on another team's server and download the images with the same access token?
 
-Bring whatever you have working. If your app lists the studies but can't open the images, you and the server team can trace the request together. If you read the [draft guide](https://github.com/argonautproject/smart-imaging/blob/c6a7ee46340eba205cb3b6ee16d421880b8dfc75/input/pagecontent/specification.md) differently, tell us where a clearer example would help.
+Bring whatever you have working. If your app lists the studies but can't open the images, you and the server team can trace the request together. If you read the [draft guide](https://build.fhir.org/ig/argonautproject/smart-imaging/en/specification.html) differently, tell us where a clearer example would help.
 
 Participants in the CMS Health Tech Ecosystem's **Ditch the Disk** workgroup are welcome.
 
@@ -10,7 +10,7 @@ Participants in the CMS Health Tech Ecosystem's **Ditch the Disk** workgroup are
 
 A **sandbox** is a test environment where apps can get permission to retrieve images for sample patients.
 
-[**I’m bringing a sandbox or part of one.**](sandbox.html) Test a complete sandbox with the reference viewer. If you have only an imaging server or an authorization server, the reference sandbox can supply the other half.
+[**I’m bringing a sandbox or part of one.**](sandbox.html) Test a complete sandbox with the reference client. You can also connect just your imaging server, authorization server, electronic health record or DICOMweb archive.
 
 [**I’m bringing an app or service.**](clients.html) Start with the reference sandbox, then try as many [other teams’ sandboxes](directory.html#sandboxes) as you can.
 

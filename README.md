@@ -1,6 +1,6 @@
 # SMART Imaging Access Virtual Connectathon
 
-[Event site](https://argonautproject.github.io/smart-imaging-connectathon/) · [Listing guide](CONTRIBUTING.md)
+[Event site](https://imaging-connectathon.argo.run/) · [Listing guide](CONTRIBUTING.md)
 
 Run `bun install --frozen-lockfile`, `bun run check` and `bun run build`. Serve `_site/` with any static HTTP server. Run `bun run browser` with Chromium installed (set `CHROME` to override the executable). Set `SITE` to a deployed URL ending in a slash to check it instead.
 
@@ -12,4 +12,4 @@ The build assembles `llms.txt` from the event pages and `llms.md`. Participant-s
 
 ## Reference environment links
 
-The component guides use the action names planned for the new reference environment. Both start at https://imaging.argo.run/. Keep the app and viewer setup links in the reference entry, role guides and agent guide synchronized when the new environment ships. Listing a component changes only public event metadata. The reference environment handles provisioning, private operator controls and testing.
+Apps use the shared [reference sandbox](https://imaging.argo.run/s/demo). The [reference client](https://imaging.argo.run/client) connects to complete sandboxes. The server guides link to separate operator setup pages for EHRs, imaging servers, authorization servers and DICOMweb archives. Listing a component changes only public event metadata. The reference environment handles provisioning, private controls and testing.

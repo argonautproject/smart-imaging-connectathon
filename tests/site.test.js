@@ -26,7 +26,7 @@ test("reference and early participation", () => {
 test("ready sandboxes require self-service information", () => {
   for (const field of [
     "devDocsUrl",
-    "setupUrl",
+
     "authModes",
     "instructions",
     "clientRegistration",
@@ -36,6 +36,13 @@ test("ready sandboxes require self-service information", () => {
     delete data.components.find((c) => c.role === "sandbox")[field];
     expect(problems("example", data).length).toBeGreaterThan(0);
   }
+});
+test("a ready sandbox can supply a public setup page or a fixed clinical base", () => {
+  const data = structuredClone(seed);
+  delete data.components[0].setupUrl;
+  expect(problems("example", data)).toEqual([]);
+  delete data.components[0].fhirBaseUrl;
+  expect(problems("example", data).length).toBeGreaterThan(0);
 });
 test("block private sandbox links and reserved IDs", () => {
   const data = structuredClone(seed);
@@ -59,6 +66,14 @@ test("agent guide is self-contained and links to current setup data", () => {
     "authorization_code",
     "ImagingStudy?patient",
     "IAL2",
+    "system/introspect",
+    "authorization_details",
+    "More tests",
+    "/s/demo",
+    "external-ehr",
+    "external-authorization",
+    "external-imaging",
+    "mode=archive",
     "sample account",
   ])
     expect(text).toContain(term);
@@ -96,4 +111,17 @@ test("only individual servers request a counterpart and only full sandboxes cred
   delete sandbox.imagingBy;
   delete sandbox.authorizationBy;
   expect(problems("example", data)).toEqual([]);
+});
+test("public reference links are distinct from management and log URLs", () => {
+  const data = structuredClone(seed);
+  for (const [path, allowed] of [
+    ["s/demo", true],
+    ["s/abcd1234abcd", true],
+    ["s/demo/logs", false],
+    ["manage#key=secret", false],
+    ["s/demo?token=secret", false],
+  ]) {
+    data.components[0].setupUrl = "https://imaging.argo.run/" + path;
+    expect(problems("example", data).length === 0).toBe(allowed);
+  }
 });

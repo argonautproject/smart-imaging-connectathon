@@ -66,6 +66,7 @@
             "client",
             "imaging-server",
             "authorization-server",
+            "ehr",
             "provider",
             "archive",
             "test-data",
@@ -113,6 +114,12 @@
         },
         "counterpart": {
           "enum": ["needed", "reference", "arranged"]
+        },
+        "ehrBy": {
+          "$ref": "#/$defs/name"
+        },
+        "archiveBy": {
+          "$ref": "#/$defs/name"
         }
       },
       "allOf": [
@@ -204,7 +211,9 @@
           "then": {
             "properties": {
               "imagingBy": false,
-              "authorizationBy": false
+              "authorizationBy": false,
+              "ehrBy": false,
+              "archiveBy": false
             }
           }
         },
@@ -213,7 +222,12 @@
             "properties": {
               "role": {
                 "not": {
-                  "enum": ["imaging-server", "authorization-server"]
+                  "enum": [
+                    "imaging-server",
+                    "authorization-server",
+                    "ehr",
+                    "archive"
+                  ]
                 }
               }
             }

@@ -1,4 +1,5 @@
 import {
+  referenceLink,
   roles,
   counterpartOptions,
   statuses,
@@ -41,15 +42,21 @@ function showDetails() {
   $("details").hidden = !$("components").querySelector("[name=role]:enabled");
 }
 const groups = {
-  server: ["sandbox", "imaging-server", "authorization-server", "archive"],
+  server: [
+    "sandbox",
+    "imaging-server",
+    "authorization-server",
+    "ehr",
+    "archive",
+  ],
   app: ["client"],
   other: ["provider", "test-data", "observer", "other"],
 };
 const guidance = {
   sandbox: [
     "sandbox.html",
-    "Try a first download with the reference viewer",
-    "List imaging and authorization together. If two teams run the sandbox, name both below.",
+    "Try a first download with the reference client",
+    "List imaging and authorization together. Credit the teams that supply each part below.",
   ],
   "imaging-server": [
     "imaging-servers.html",
@@ -61,10 +68,15 @@ const guidance = {
     "Add images to my authorization server",
     "The reference sandbox can supply studies for your test patients.",
   ],
+  ehr: [
+    "sandbox.html#clinical-ehr",
+    "Connect your EHR",
+    "Use your own clinical test records with the reference services.",
+  ],
   archive: [
-    "imaging-servers.html",
+    "sandbox.html#dicomweb-archive",
     "Connect your archive",
-    "Describe how an imaging server can access your sample studies.",
+    "Offer one approved study through the reference gateway. Keep archive credentials private.",
   ],
   client: [
     "clients.html",
@@ -87,7 +99,7 @@ function component(c = {}) {
  <div data-guide class="guide"></div>
  <label data-partial>What do you need? (optional)<select name="counterpart"></select></label>
  ${field("name", "Listing name")}
- <div data-credits class="grid">${field("imagingBy", "Imaging provided by (optional)")}${field("authorizationBy", "Authorization provided by (optional)")}</div>
+ <div data-credits class="grid">${field("imagingBy", "Imaging provided by (optional)")}${field("authorizationBy", "Authorization provided by (optional)")}${field("ehrBy", "Clinical EHR provided by (optional)")}${field("archiveBy", "Archive provided by (optional)")}</div>
  <label data-status>Availability<select name="status">${options(statuses, c.status)}</select></label>
  <div data-tech><b>Supported access</b><div class="checks">${Object.entries(
    modes,
@@ -101,8 +113,9 @@ function component(c = {}) {
  <div class="grid">${field("devDocsUrl", "Documentation URL", "url")}${field("setupUrl", "Public setup or launch URL", "url")}</div>
  <div data-server>${field("fhirBaseUrl", "Public clinical FHIR base URL, if fixed", "url")}
  <label>Client registration<select name="clientRegistration"><option value="">Choose a method</option>${options(methods, c.clientRegistration)}</select></label>
- ${field("samplePatients", "How to select a sample patient and what to expect")}
+ ${field("samplePatients", "How to select a sample patient with studies and what to expect. Additional test cases are optional.")}
  ${field("modalities", "Available modalities (e.g. CT, MR)")}</div>
+ <p data-reference hidden><a target="_blank" rel="noreferrer"></a></p>
  <label>How can someone test with you?<textarea name="instructions" rows="3" maxlength="800">${e(c.instructions || "")}</textarea></label></div>`,
   );
   const input = (k) => box.querySelector('[name="' + k + '"]');
@@ -141,13 +154,14 @@ function component(c = {}) {
       sandbox = role === "sandbox",
       server = sandbox || role.endsWith("-server"),
       tech = server || role === "client",
-      active = tech || ["archive", "test-data"].includes(role),
+      partial = role.endsWith("-server") || ["archive", "ehr"].includes(role),
+      active = tech || partial || role === "test-data",
       statusInput = input("status");
     if (lastRole !== role) {
       const guide = box.querySelector("[data-guide]");
       const info = guidance[role];
       guide.hidden = !info;
-      const partial = role.endsWith("-server");
+
       guide.innerHTML = info
         ? `${info[2]} <a target="_blank" rel="noopener" href="../${info[0]}">${info[1]} ↗</a>${partial ? '<p>You can list this component now. Once you can retrieve images with a token, update this entry to a complete sandbox.</p><button type="button" data-upgrade>Switch to complete sandbox</button>' : ""}`
         : "";
@@ -163,10 +177,15 @@ function component(c = {}) {
       if (partial)
         guide.querySelector("[data-upgrade]").onclick = () => {
           if (input("counterpart").value === "reference") {
-            const credit = input(
-              role === "imaging-server" ? "authorizationBy" : "imagingBy",
-            );
-            if (!credit.value) credit.value = "SMART Imaging reference team";
+            const credits =
+              role === "imaging-server"
+                ? ["authorizationBy"]
+                : role === "authorization-server"
+                  ? ["imagingBy"]
+                  : ["imagingBy", "authorizationBy"];
+            for (const key of credits)
+              if (!input(key).value)
+                input(key).value = "SMART Imaging reference team";
           }
           picker.value = "sandbox";
           picker.dispatchEvent(new Event("input", { bubbles: true }));
@@ -178,7 +197,7 @@ function component(c = {}) {
     const ready = active && statusInput.value === "up";
     for (const [group, show] of Object.entries({
       credits: sandbox,
-      partial: role.endsWith("-server"),
+      partial,
       server,
       tech,
       status: active,
@@ -189,6 +208,27 @@ function component(c = {}) {
         .querySelectorAll("input,select")
         .forEach((el) => (el.disabled = !show));
     }
+    const reference = box.querySelector("[data-reference]");
+    const link = reference.querySelector("a");
+    const href = referenceLink(
+      role,
+      input("name").value.trim(),
+      input("fhirBaseUrl").value.trim(),
+      Array.from(
+        box.querySelectorAll("[name=authModes]:checked"),
+        (el) => el.value,
+      ),
+    );
+    reference.hidden = !href;
+    if (href) {
+      link.href = href;
+      link.textContent =
+        (sandbox
+          ? "Test with the reference client"
+          : role === "client"
+            ? "Register your app in the reference sandbox"
+            : "Configure your service in the reference sandbox") + " ↗";
+    } else link.removeAttribute("href");
     const auth = input("authModes");
     auth.setCustomValidity(
       ready && tech && !box.querySelector("[name=authModes]:checked")
