@@ -1,0 +1,31 @@
+{
+  "name": "Max Health",
+  "contacts": [
+    {
+      "github": "quotentiroler"
+    }
+  ],
+  "components": [
+    {
+      "name": "Proxy Smart beta",
+      "role": "sandbox",
+      "status": "not-yet",
+      "authModes": [
+        "patient",
+        "user",
+        "system"
+      ],
+      "devDocsUrl": "https://proxy-smart.com/docs/dicomweb-proxy",
+      "setupUrl": "https://beta.proxy-smart.com",
+      "fhirBaseUrl": "https://beta.proxy-smart.com/proxy-smart-backend/hapi-fhir-server/R4",
+      "clientRegistration": "dynamic",
+      "modalities": "CT",
+      "imagingBy": "Proxy Smart (ImagingStudy on HAPI FHIR, DICOMweb through Proxy Smart)",
+      "authorizationBy": "Proxy Smart (Keycloak behind the proxy)",
+      "ehrBy": "HAPI FHIR R4 with synthetic seed data",
+      "archiveBy": "Orthanc",
+      "samplePatients": "Synthetic sample patient with a chest CT; MR and chest X-ray studies are being added. Test credentials for the sample patient and a clinician account are sent on request via GitHub. All data is synthetic and the sandbox is shared and reset without notice.",
+      "instructions": "Discovery at {fhirBase}/.well-known/smart-configuration lists smart-imaging-access and a registration_endpoint. Patient and clinician apps: register a public client dynamically with your redirect (e.g. https://imaging.argo.run/viewer) and request openid fhirUser launch/patient patient/ImagingStudy.rs (user/ImagingStudy.rs for clinicians, who pick the patient at sign-in). Backend Services: private_key_jwt with system/ImagingStudy.rs; clients registered on request via GitHub. Search ImagingStudy?patient={patient}&_include=ImagingStudy:endpoint and retrieve WADO-RS from the included dicom-wado-rs Endpoint with the same token."
+    }
+  ]
+}
