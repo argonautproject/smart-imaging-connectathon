@@ -1,0 +1,32 @@
+{
+  "name": "Medplum",
+  "contacts": [
+    {
+      "github": "codyebberson",
+      "contact": "Cody Ebberson"
+    }
+  ],
+  "components": [
+    {
+      "role": "sandbox",
+      "name": "Medplum",
+      "imagingBy": "Medplum",
+      "authorizationBy": "Medplum",
+      "ehrBy": "Medplum",
+      "archiveBy": "Medplum",
+      "status": "up",
+      "authModes": [
+        "patient",
+        "system",
+        "user"
+      ],
+      "devDocsUrl": "https://www.medplum.com/docs",
+      "setupUrl": "https://gist.github.com/codyebberson/8ec49a486342f3a516ef2cdf48232f2d",
+      "fhirBaseUrl": "https://api.staging.medplum.dev/fhir/R4/",
+      "clientRegistration": "request-credentials",
+      "samplePatients": "Use Sam Example, 8b8e3012-d42a-4116-808b-f902bb1fb18e; 5 studies (CT, MR, 3 × CR); details in the setup page",
+      "modalities": "CT, MR, CR",
+      "instructions": "Send us a public HTTPS JWKS URL on Slack. We reply with a client ID."
+    }
+  ]
+}
