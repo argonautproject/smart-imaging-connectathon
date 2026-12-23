@@ -1,0 +1,14 @@
+{
+  "name": "Flexpa",
+  "contacts": [
+    {
+      "github": "jdjkelly"
+    }
+  ],
+  "components": [
+    {
+      "name": "Flexpa",
+      "role": "observer"
+    }
+  ]
+}
