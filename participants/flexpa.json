@@ -1,0 +1,16 @@
+{
+  "name": "Flexpa",
+  "contacts": [
+    {
+      "github": "jdjkelly"
+    }
+  ],
+  "components": [
+    {
+      "name": "Flexpa",
+      "role": "client",
+      "status": "not-yet",
+      "authModes": ["patient"]
+    }
+  ]
+}
