@@ -8,7 +8,9 @@
   "components": [
     {
       "name": "Flexpa",
-      "role": "observer"
+      "role": "client",
+      "status": "not-yet",
+      "authModes": ["patient"]
     }
   ]
 }
